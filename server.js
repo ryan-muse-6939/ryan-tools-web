@@ -1,2 +1,2 @@
-process.env.SOURCE=process.env.SOURCE||'producthunt';
-fetch('https://raw.githubusercontent.com/ryan-muse-6939/free-resource-finder-6939/main/server.js').then(r=>{if(!r.ok)throw new Error('fetch radar HTTP '+r.status);return r.text();}).then(code=>eval(code)).catch(e=>{console.error(e);require('http').createServer((req,res)=>{res.writeHead(502,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,source:'producthunt',error:String(e)}));}).listen(process.env.PORT||3000,'0.0.0.0');});
+process.env.SOURCE='radar';
+fetch('https://raw.githubusercontent.com/ryan-muse-6939/free-resource-finder-6939/main/server.js').then(r=>{if(!r.ok)throw new Error('fetch radar HTTP '+r.status);return r.text();}).then(code=>eval(code)).catch(e=>{console.error(e);require('http').createServer((q,s)=>{s.writeHead(502,{'Content-Type':'application/json'});s.end(JSON.stringify({ok:false,error:String(e)}));}).listen(process.env.PORT||3000);});
